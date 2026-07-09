@@ -79,10 +79,18 @@ public class Menu {
         profesorDAO.nuevoProfesor(profesor);
 
     }
+    public static void mostrarProfesores(){
+        ArrayList<Profesor> profesores = profesorDAO.extraerProfesores();
+
+        System.out.println("---------Lista de profesores registrados---------");
+        for(Profesor profesor: profesores){
+            System.out.println(profesor);
+        }
+    }
 
     public static void   menu() throws IOException {
         int salir=0;
-        while (salir!=7)
+        while (salir!=8)
         {
             System.out.println("1. Inscribir nuevo alumno");
             System.out.println("2. Mostrar todos los alumnos");
@@ -91,7 +99,8 @@ public class Menu {
             System.out.println("5. Buscar un alumno");
             System.out.println("------------------------");
             System.out.println("6. Inscribir nuevo profesor");
-            System.out.println("7. Salir");
+            System.out.println("7. Mostrar todos los profesores");
+            System.out.println("8. Salir");
             salir= Integer.parseInt(leer.readLine());
 
             switch (salir){
@@ -101,7 +110,8 @@ public class Menu {
                 case 4: borrar(); break;
                 case 5: buscar(); break;
                 case 6: inscribirProfesor(); break;
-                case 7:
+                case 7: mostrarProfesores(); break;
+                case 8:
                     System.out.println("Adios");
                     break;
                 default:
